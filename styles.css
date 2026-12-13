@@ -569,10 +569,31 @@ a:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding-top: 12px;
   border-top: 1px solid var(--line-soft);
   font-size: 13.5px;
   font-weight: 600;
+}
+
+.card-links {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.card-link-muted {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.card-link-muted:hover {
+  color: var(--accent);
 }
 
 .card-link {
