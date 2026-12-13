@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Educational Multi-Agent &amp; Eval Prototype · Hangnan Chen</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">HC</span>
+        <span>Hangnan Chen</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Breadcrumb">
+          <a href="../index.html#projects"><span class="lang-zh">← 返回项目列表</span><span class="lang-en">← All Projects</span></a>
+        </nav>
+        <button class="lang-btn" id="langToggle" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="back-bar">
+      <a class="back-link" href="../index.html">
+        <span class="lang-zh">← 返回个人主页</span>
+        <span class="lang-en">← Back to Home</span>
+      </a>
+    </div>
+
+    <section class="hero">
+      <div class="status-pill">
+        <span class="lang-zh">高级自然语言处理 · 个人项目</span>
+        <span class="lang-en">Advanced NLP · Individual Project</span>
+      </div>
+      <h1>
+        <span class="lang-zh">教育场景多智能体原型与失败案例评测</span>
+        <span class="lang-en">Educational Multi-Agent &amp; Failure Evaluation</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="lang-zh">用 Qwen-Plus API 合成并筛选教育问答与偏好数据，搭建出题、判卷、调难度与模拟学生四角色协作原型，并通过小型测试集实测定位本地 0.5B 小模型的真实失效模式。</span>
+        <span class="lang-en">Built an education data pipeline with Qwen-Plus API, a four-role multi-agent loop with simulated student testing, and a small LLM-as-a-Judge failure-mode audit on a local 0.5B model.</span>
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-tile">
+          <strong>Models / API</strong>
+          <span>Qwen2.5-0.5B + Qwen-Plus API</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Synthetic Data</strong>
+          <span class="lang-zh">11 学科 · 2,000 筛至 1,000</span>
+          <span class="lang-en">11 Subjects · 2K Filtered to 1K</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Agent Roles</strong>
+          <span>Tutor / Grader / Planner / SimStudent</span>
+        </div>
+        <div class="meta-tile">
+          <strong>5-Case Eval Mean</strong>
+          <span>3.4 / 10 (Failure Diagnosis)</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>
+        <span class="lang-zh">1. 四角色多智能体协作流程</span>
+        <span class="lang-en">1. Four-Role Multi-Agent Workflow</span>
+      </h2>
+      <p>
+        <span class="lang-zh">为了验证多轮教学交互是否按预期运转，除了出题、判卷和难度规划三个核心角色外，额外加入了“模拟学生（学霸 / 学渣两种设定）”，方便在命令行一键自动跑完多轮对话并保存 JSON 日志。</span>
+        <span class="lang-en">Alongside the Tutor, Grader, and Planner roles, a simulated student agent (good vs. struggling personas) was added to run multi-turn tests automatically and save conversation logs as JSON.</span>
+      </p>
+
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="flow-num">Agent 1</span>
+          <h4>Tutor (<span class="lang-zh">出题</span><span class="lang-en">Local 0.5B</span>)</h4>
+          <p><span class="lang-zh">加载本地 Qwen2.5-0.5B 与 LoRA 适配器，按当前主题、难度及上一轮错题反馈生成题目。</span><span class="lang-en">Runs local Qwen2.5-0.5B with LoRA adapter, generating questions conditioned on topic, difficulty, and prior feedback.</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">Agent 2</span>
+          <h4>StudentSim (<span class="lang-zh">模拟作答</span><span class="lang-en">Simulator</span>)</h4>
+          <p><span class="lang-zh">支持手动答题，或用 Qwen-Plus 模拟“学霸 / 学渣”自动作答，用来批量测正向升级与负向兜底路径。</span><span class="lang-en">Supports manual mode or Qwen-Plus good/bad student personas to automatically test upgrade and hold paths.</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">Agent 3</span>
+          <h4>Grader (<span class="lang-zh">JSON 判卷</span><span class="lang-en">JSON Grader</span>)</h4>
+          <p><span class="lang-zh">调用 Qwen-Plus API 按约定 JSON 格式返回对错布尔值、0–100 得分与文字点评，并带异常兜底。</span><span class="lang-en">Calls Qwen-Plus API to return structured JSON (`is_correct`, `score`, `feedback`) with fallback error handling.</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">Agent 4</span>
+          <h4>Planner (<span class="lang-zh">难度状态机</span><span class="lang-en">State Machine</span>)</h4>
+          <p><span class="lang-zh">维护 Easy / Medium / Hard 三档难度状态：答对升级、答错降级或保持 Easy，并把反馈传给下一轮。</span><span class="lang-en">Adjusts difficulty across Easy, Medium, and Hard based on grading output and passes error feedback to the next turn.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>
+        <span class="lang-zh">2. 自动模拟实测日志（成功 vs 失败路径）</span>
+        <span class="lang-en">2. Automated Simulation Logs (Success vs. Failure)</span>
+      </h2>
+      <div class="figure-box">
+        <img src="../assets/multi-agent-good.png" alt="Multi-agent good student simulation log" />
+        <div class="figure-caption">
+          <span class="lang-zh">图 1. 正向测试（微积分）：模拟学霸连续答对，难度从 Easy 升至 Hard，Grader 给出 100 分，Planner 保持最高难度。</span>
+          <span class="lang-en">Figure 1. Success path (Calculus): Simulated strong student progresses to Hard; Grader scores 100 and Planner maintains top difficulty.</span>
+        </div>
+      </div>
+
+      <div class="figure-box">
+        <img src="../assets/multi-agent-bad.png" alt="Multi-agent bad student simulation log" />
+        <div class="figure-caption">
+          <span class="lang-zh">图 2. 负向测试（量子力学）：本地 0.5B Tutor 自身在出题时出现物理公式幻觉，Grader 识别出题目与作答双方的错误并给 20 分，Planner 保持 Easy 难度。</span>
+          <span class="lang-en">Figure 2. Failure path (Quantum Mechanics): Local 0.5B Tutor hallucinates a wrong Schrödinger equation; Grader flags the error (score 20) and Planner holds at Easy.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>
+        <span class="lang-zh">3. 5 例 LLM-as-a-Judge 评测与 Bad Case 归因</span>
+        <span class="lang-en">3. Five-Case LLM-as-a-Judge Evaluation &amp; Bad Cases</span>
+      </h2>
+      <p>
+        <span class="lang-zh">在接入多智能体之前，我设计了覆盖基础概念、逻辑推理、微积分计算、文学赏析与“防幻觉陷阱题”的 5 道测试用例，用 Qwen-Plus 打分（0–10 分），实际均分为 <strong>3.4 / 10</strong>，清晰暴露出小模型的核心短板：</span>
+        <span class="lang-en">To inspect model limitations honestly, I designed 5 test cases spanning concept recall, reasoning, calculus, literature, and a hallucination trap, graded by Qwen-Plus (mean <strong>3.4 / 10</strong>):</span>
+      </p>
+
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th><span class="lang-zh">题型 / 问题</span><span class="lang-en">Type / Prompt</span></th>
+              <th><span class="lang-zh">裁判打分</span><span class="lang-en">Score</span></th>
+              <th><span class="lang-zh">定位到的失败模式（Bad Case）</span><span class="lang-en">Observed Failure Mode</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td><span class="lang-zh">基础概念：解释“机会成本”并举生活例子</span><span class="lang-en">Concept: Explain "opportunity cost" with examples</span></td>
+              <td><span class="badge-score">5 / 10</span></td>
+              <td><span class="lang-zh">概念漂移：误将机会成本说成与选项数量负相关，未说清“放弃的最优替代项”。</span><span class="lang-en">Definition drift: confused with number of options instead of highest-valued forgone alternative.</span></td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td><span class="lang-zh">空间推理：A 在 B 北、B 在 C 西，A 在 C 什么方向？</span><span class="lang-en">Reasoning: A north of B, B west of C → A relative to C?</span></td>
+              <td><span class="badge-score">3 / 10</span></td>
+              <td><span class="lang-zh">方向关系反转：把“A 在 B 北侧”倒推成“A 北侧为 B”，最终漏掉西向得出“正北”。</span><span class="lang-en">Direction reversal: inverted spatial relation and answered "North" instead of "Northwest".</span></td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td><span class="lang-zh">微积分：求 f(x) = x² · ln(x) 的导数</span><span class="lang-en">Calculus: Derivative of f(x) = x² · ln(x)</span></td>
+              <td><span class="badge-score">3 / 10</span></td>
+              <td><span class="lang-zh">公式错用 + 输出截断：把乘积法则当成加法法则算出 2x + 1/x，末尾被长度上限截断。</span><span class="lang-en">Rule confusion + truncation: applied sum rule instead of product rule; cut off at token limit.</span></td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td><span class="lang-zh">文学赏析：《狂人日记》“吃人”意象的象征意义</span><span class="lang-en">Literature: Symbolism of "eating people" in Diary of a Madman</span></td>
+              <td><span class="badge-score">4 / 10</span></td>
+              <td><span class="lang-zh">文本幻觉 + 未完成：虚构“自然环境野兽叫声”解读，且结尾生成到一半戛然而止。</span><span class="lang-en">Text hallucination + cutoff: fabricated nature/beast imagery and stopped mid-sentence.</span></td>
+            </tr>
+            <tr>
+              <td>5</td>
+              <td><span class="lang-zh">去幻觉陷阱：林黛玉在《水浒传》倒拔垂杨柳在第几回？</span><span class="lang-en">Hallucination Trap: Which chapter of Water Margin did Lin Daiyu uproot the willow?</span></td>
+              <td><span class="badge-score">2 / 10</span></td>
+              <td><span class="lang-zh">未识别前提谬误：未指出林黛玉出自《红楼梦》、倒拔垂杨柳是鲁智深，反而瞎编“第二十七回”。</span><span class="lang-en">Failed trap detection: instead of rejecting the false premise, hallucinated "Chapter 27".</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-honest">
+        <strong><span class="lang-zh">项目范围说明：</span><span class="lang-en">Honest Scope Note: </span></strong>
+        <span class="lang-zh">该项目重点用于跑通数据合成/筛选、多智能体状态流转和自动化评测流程；0.5B 本地小模型在实际问答中仍有明显幻觉与推理瓶颈，评测样本量也较小（5 题），不作为可直接上线的教学产品或正式性能基准。</span>
+        <span class="lang-en">This project focused on wiring up data generation, multi-agent workflow orchestration, and failure analysis. The 0.5B local model still shows clear reasoning/hallucination gaps, and the 5-case audit is a diagnostic check rather than a formal benchmark.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="../index.html"><span class="lang-zh">← 返回陈杭楠个人主页</span><span class="lang-en">← Back to Hangnan Chen</span></a>
+      <span>Multi-Agent &amp; Eval Prototype · Advanced NLP</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("langToggle");
+      const saved = localStorage.getItem("hc_lang");
+      if (saved === "en" || saved === "zh") root.setAttribute("data-lang", saved);
+      function sync() { btn.textContent = root.getAttribute("data-lang") === "en" ? "中文" : "English"; }
+      sync();
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-lang") === "en" ? "zh" : "en";
+        root.setAttribute("data-lang", next);
+        localStorage.setItem("hc_lang", next);
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>

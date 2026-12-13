@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Data Agent Workbench · Hangnan Chen</title>
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../index.html">
+        <span class="brand-badge">HC</span>
+        <span>Hangnan Chen</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Breadcrumb">
+          <a href="../index.html#projects"><span class="lang-zh">← 返回项目列表</span><span class="lang-en">← All Projects</span></a>
+        </nav>
+        <button class="lang-btn" id="langToggle" type="button">English</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="back-bar">
+      <a class="back-link" href="../index.html">
+        <span class="lang-zh">← 返回个人主页</span>
+        <span class="lang-en">← Back to Home</span>
+      </a>
+    </div>
+
+    <section class="hero">
+      <div class="status-pill">
+        <span class="lang-zh">STA323 · Project 2 · 个人项目</span>
+        <span class="lang-en">STA323 · Project 2 · Individual Project</span>
+      </div>
+      <h1>
+        <span class="lang-zh">本地 Data Agent 数据分析工作台</span>
+        <span class="lang-en">Local Data Agent Analysis Workbench</span>
+      </h1>
+      <p class="hero-sub">
+        <span class="lang-zh">围绕“用自然语言分析结构化数据”的目标，完成从轨迹数据筛选、本地 Gradio 演示工作台到 CPU 小样本微调流程试跑的端到端课程原型。</span>
+        <span class="lang-en">An end-to-end course prototype for natural-language data analysis, covering trajectory data selection, a local Gradio workbench, and a CPU smoke-test training setup.</span>
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-tile">
+          <strong>Interface</strong>
+          <span>Gradio Local Web UI</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Supported Inputs</strong>
+          <span>CSV / Excel / JSON / Parquet / SQLite</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Selected Data</strong>
+          <span>2,000 Train / 500 Valid</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Retry Mechanism</strong>
+          <span class="lang-zh">执行失败自动重试最多 2 次</span>
+          <span class="lang-en">Up to 2 Auto-Repair Retries</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>
+        <span class="lang-zh">1. 本地工作台界面展示</span>
+        <span class="lang-en">1. Local Workbench Interface</span>
+      </h2>
+      <p>
+        <span class="lang-zh">基于官方 Qwen Gradio 示例改造为三栏式数据分析工作台：左侧负责上传文件与常用提问模板，中间是自然语言对话区，右侧同步展示数据概览（表头、缺失值、前 25 行预览）、生成代码，以及结果表 / 图表 / 运行日志三个输出页签。</span>
+        <span class="lang-en">Adapted the official Qwen Gradio demo into a three-column analysis studio: file upload and prompt presets on the left, chat in the center, and dataset profile, generated code, result table, chart, and run log tabs on the right.</span>
+      </p>
+      <div class="figure-box">
+        <img src="../assets/data-agent-ui.png" alt="Qwen Data Agent Gradio interface" />
+        <div class="figure-caption">
+          <span class="lang-zh">图 1. Qwen Data Agent 本地 Gradio 工作台界面截图</span>
+          <span class="lang-en">Figure 1. Local Gradio interface of Qwen Data Agent</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>
+        <span class="lang-zh">2. 工作流怎么跑起来的</span>
+        <span class="lang-en">2. How the Agent Loop Works</span>
+      </h2>
+      <div class="flow-grid">
+        <div class="flow-step">
+          <span class="flow-num">Step 1</span>
+          <h4><span class="lang-zh">读取与数据画像</span><span class="lang-en">Upload &amp; Profile</span></h4>
+          <p><span class="lang-zh">上传表格或 SQLite 数据库后自动提取行列数、字段类型、缺失值与样例行，避免模型盲猜列名。</span><span class="lang-en">Inspects uploaded tables or SQLite databases to extract columns, dtypes, missing values, and preview rows.</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">Step 2</span>
+          <h4><span class="lang-zh">生成分析代码</span><span class="lang-en">Generate Code</span></h4>
+          <p><span class="lang-zh">根据数据画像与用户问题生成可执行 Python / SQL 代码；未上传数据时自动切换为普通对话模式。</span><span class="lang-en">Turns user questions and schema context into executable Python/SQL code; falls back to normal chat when no file is loaded.</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">Step 3</span>
+          <h4><span class="lang-zh">本地执行与报错重试</span><span class="lang-en">Execute &amp; Retry</span></h4>
+          <p><span class="lang-zh">在受限本地环境中运行代码并捕获报错信息，运行失败时把错误反馈给模型自动修复（最多 2 次）。</span><span class="lang-en">Runs code locally with basic safety checks and feeds tracebacks back to the model for up to 2 repair attempts.</span></p>
+        </div>
+        <div class="flow-step">
+          <span class="flow-num">Step 4</span>
+          <h4><span class="lang-zh">结果呈现与总结</span><span class="lang-en">Render &amp; Summarize</span></h4>
+          <p><span class="lang-zh">结合执行日志生成最终文字结论，并把代码、结果表、图表和运行日志分别展示在右侧面板便于核查。</span><span class="lang-en">Summarizes the execution output alongside assumptions and shows code, result table, chart, and run log for verification.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="detail-section">
+      <h2>
+        <span class="lang-zh">3. 轨迹数据筛选概览</span>
+        <span class="lang-en">3. Trajectory Selection Summary</span>
+      </h2>
+      <p>
+        <span class="lang-zh">为了给 Data Agent 微调准备更有代表性的训练数据，编写脚本对 DataMind-12K 原始轨迹进行格式检查、质量/复杂度打分、近重复去重与任务/工具标签覆盖平衡，不依赖纯随机抽样。</span>
+        <span class="lang-en">Instead of random sampling, a rule-based selection script scored DataMind-12K trajectories on format/quality and complexity, removed near-duplicates, and balanced task/tool coverage.</span>
+      </p>
+      <div class="data-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><span class="lang-zh">处理阶段 / 指标</span><span class="lang-en">Stage / Metric</span></th>
+              <th><span class="lang-zh">统计结果</span><span class="lang-en">Value</span></th>
+              <th><span class="lang-zh">说明</span><span class="lang-en">Notes</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="lang-zh">原始 DataMind-12K 样本</span><span class="lang-en">Raw DataMind-12K samples</span></td>
+              <td><strong>11,707</strong></td>
+              <td><span class="lang-zh">包含多轮推理、代码与解释器交互轨迹</span><span class="lang-en">Multi-turn reasoning, code, and interpreter trajectories</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-zh">近重复去重后候选</span><span class="lang-en">After near-duplicate removal</span></td>
+              <td><strong>11,628</strong></td>
+              <td><span class="lang-zh">去除 79 条重复或高度相似模板轨迹</span><span class="lang-en">Removed 79 duplicate or template-similar trajectories</span></td>
+            </tr>
+            <tr>
+              <td><span class="lang-zh">最终筛选数据集</span><span class="lang-en">Final selected split</span></td>
+              <td><strong>2,000 / 500</strong></td>
+              <td><span class="lang-zh">训练集 2,000 条 + 验证集 500 条，覆盖 SQL、清洗、统计、可视化与建模</span><span class="lang-en">2,000 train + 500 validation covering SQL, cleaning, stats, charts, and modeling</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-honest">
+        <strong><span class="lang-zh">项目范围说明：</span><span class="lang-en">Honest Scope Note: </span></strong>
+        <span class="lang-zh">受课程服务器无 GPU 限制，Ray Train 微调部分仅在 CPU 上用 8 条训练样本 / 4 条验证样本完成了流程冒烟测试（验证数据加载、loss 上报和 checkpoint 保存可跑通），未完成全量 2,000 条 GPU 训练与正式效果评测；本地 Demo 支持加载官方 Qwen 检查点与 mock 前端演示模式。</span>
+        <span class="lang-en">Due to lack of server GPUs, the Ray Train SFT notebook was validated via an 8-train / 4-valid CPU smoke test rather than a full 2,000-sample GPU training run. The local demo supports both official Qwen checkpoints and a frontend mock mode.</span>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <a href="../index.html"><span class="lang-zh">← 返回陈杭楠个人主页</span><span class="lang-en">← Back to Hangnan Chen</span></a>
+      <span>Data Agent Prototype · STA323</span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("langToggle");
+      const saved = localStorage.getItem("hc_lang");
+      if (saved === "en" || saved === "zh") root.setAttribute("data-lang", saved);
+      function sync() { btn.textContent = root.getAttribute("data-lang") === "en" ? "中文" : "English"; }
+      sync();
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-lang") === "en" ? "zh" : "en";
+        root.setAttribute("data-lang", next);
+        localStorage.setItem("hc_lang", next);
+        sync();
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>陈杭楠 · Hangnan Chen | AI Application & Data Science</title>
+  <meta name="description" content="陈杭楠（Hangnan Chen），南方科技大学数据科学与大数据技术本科生。个人项目展示：本地 Data Agent 原型、多智能体与评测实验、MySQL Text-to-SQL 错误排查与客户流失生存分析。" />
+  <link rel="canonical" href="https://hangnanchen.me/" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-badge">HC</span>
+        <span>Hangnan Chen</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#about"><span class="lang-zh">简介</span><span class="lang-en">About</span></a>
+          <a href="#projects"><span class="lang-zh">项目</span><span class="lang-en">Projects</span></a>
+          <a href="#research"><span class="lang-zh">科研</span><span class="lang-en">Research</span></a>
+          <a href="#skills"><span class="lang-zh">技能</span><span class="lang-en">Skills</span></a>
+        </nav>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Toggle language">EN / 中文</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- Hero -->
+    <section class="hero" id="about">
+      <div class="status-pill">
+        <span class="status-dot"></span>
+        <span class="lang-zh">深圳 · 寻找 AI 应用开发 / Agent 实习</span>
+        <span class="lang-en">Shenzhen · Open to AI Application &amp; Data Internships</span>
+      </div>
+
+      <h1>
+        <span class="lang-zh">陈杭楠 · Hangnan Chen</span>
+        <span class="lang-en">Hangnan Chen · 陈杭楠</span>
+      </h1>
+
+      <p class="hero-sub">
+        <span class="lang-zh">
+          南方科技大学数据科学与大数据技术 2023 级本科生。目前主要围绕 Python、SQL、大模型 API 与 Agent 工作流做课程和个人原型，习惯借助 Codex 等 AI 编程工具把想法快速做出来、跑起来，再通过测试案例和失败复盘一步步改好。
+        </span>
+        <span class="lang-en">
+          Undergraduate in Data Science &amp; Big Data Technology at SUSTech (Class of 2027). I build hands-on prototypes with Python, SQL, LLM APIs, and Agent workflows—using coding agents like Codex to iterate quickly and validating outputs through concrete test cases and failure analysis.
+        </span>
+      </p>
+
+      <div class="contact-strip" aria-label="Contact information">
+        <div class="contact-item">
+          <span class="contact-label"><span class="lang-zh">邮箱</span><span class="lang-en">Email</span></span>
+          <a href="mailto:2515537303@qq.com">2515537303@qq.com</a>
+          <button class="copy-btn" id="copyEmailBtn" type="button">
+            <span class="lang-zh">复制</span><span class="lang-en">Copy</span>
+          </button>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label">GitHub</span>
+          <a href="https://github.com/fr3sh0" target="_blank" rel="noopener">github.com/fr3sh0 ↗</a>
+        </div>
+        <div class="contact-item">
+          <span class="contact-label"><span class="lang-zh">地点</span><span class="lang-en">Location</span></span>
+          <span style="font-weight: 600; color: var(--ink);">
+            <span class="lang-zh">深圳</span><span class="lang-en">Shenzhen, China</span>
+          </span>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#projects">
+          <span class="lang-zh">查看精选项目 ↓</span>
+          <span class="lang-en">View Projects ↓</span>
+        </a>
+        <a class="btn" href="https://hangnanchen.me/sta323_Q2-4-_practice/blog.html" target="_blank" rel="noopener">
+          <span class="lang-zh">生存分析在线博客 ↗</span>
+          <span class="lang-en">Survival Analysis Blog ↗</span>
+        </a>
+      </div>
+
+      <div class="meta-grid meta-grid-3">
+        <div class="meta-tile">
+          <strong>Education</strong>
+          <span class="lang-zh">南方科技大学 · 数据科学 (2023–2027)</span>
+          <span class="lang-en">SUSTech · Data Science (2023–2027)</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Focus</strong>
+          <span class="lang-zh">Agent 原型 · SQL · 数据分析</span>
+          <span class="lang-en">Agent Prototypes · SQL · Analytics</span>
+        </div>
+        <div class="meta-tile">
+          <strong>Workflow</strong>
+          <span class="lang-zh">Python · LLM API · Codex 辅助开发</span>
+          <span class="lang-en">Python · LLM API · Codex-Assisted Dev</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Selected Projects -->
+    <section class="section" id="projects">
+      <div class="section-head">
+        <div>
+          <h2>
+            <span class="lang-zh">精选项目</span>
+            <span class="lang-en">Selected Projects</span>
+          </h2>
+          <p>
+            <span class="lang-zh">以下均为真实跑通的个人课程与原型项目，页面中如实保留了运行截图、评测结果与局限说明。</span>
+            <span class="lang-en">Hands-on individual course prototypes with real screenshots, evaluation records, and honest scope boundaries.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="project-grid">
+        <!-- Project 1: Data Agent -->
+        <article class="project-card">
+          <a class="card-media" href="projects/data-agent.html" aria-label="Local Data Agent Workbench">
+            <img src="assets/data-agent-ui.png" alt="Qwen Data Agent local Gradio web interface" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div class="card-kicker">
+              <span class="lang-zh">个人项目 · LLM Agent 原型</span>
+              <span class="lang-en">Individual Project · LLM Agent Prototype</span>
+            </div>
+            <h3>
+              <span class="lang-zh">本地 Data Agent 数据分析工作台</span>
+              <span class="lang-en">Local Data Agent Analysis Workbench</span>
+            </h3>
+            <p>
+              <span class="lang-zh">用 Gradio 搭建本地数据分析界面，支持上传 CSV / Excel / SQLite 并自动展示表头与缺失值，根据自然语言生成并运行 Python/SQL 代码、输出表格与图表，报错时自动重试最多 2 次；前期对 1.1 万条轨迹数据做规则筛选与去重，并完成 CPU 小样本微调试跑。</span>
+              <span class="lang-en">Built a local Gradio workbench supporting CSV/Excel/SQLite uploads, automatic dataset profiling, natural-language Python/SQL execution with up to 2 self-repair retries, and tabular/chart outputs; filtered 11.7K trajectories down to 2.5K and ran a CPU SFT smoke test.</span>
+            </p>
+            <div class="tag-row">
+              <span class="tag">Gradio</span>
+              <span class="tag">Qwen</span>
+              <span class="tag">Python / SQLite</span>
+              <span class="tag">Data Selection</span>
+            </div>
+            <div class="card-footer">
+              <a class="card-link" href="projects/data-agent.html">
+                <span class="lang-zh">查看详情与截图 →</span>
+                <span class="lang-en">Read Details →</span>
+              </a>
+              <span class="card-note">STA323 · 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: Multi-Agent & Eval -->
+        <article class="project-card">
+          <a class="card-media contain-media" href="projects/multi-agent.html" aria-label="Educational Multi-Agent Prototype">
+            <img src="assets/multi-agent-good.png" alt="Multi-agent terminal execution log" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div class="card-kicker">
+              <span class="lang-zh">个人项目 · 多智能体与评测</span>
+              <span class="lang-en">Individual Project · Multi-Agent &amp; Eval</span>
+            </div>
+            <h3>
+              <span class="lang-zh">教育场景多智能体原型与失败案例评测</span>
+              <span class="lang-en">Educational Multi-Agent &amp; Failure Evaluation</span>
+            </h3>
+            <p>
+              <span class="lang-zh">拆分为出题（本地 0.5B 模型）、判卷（Qwen-Plus 输出 JSON 分数与反馈）、三档难度状态机和模拟学生四个角色跑通多轮交互；构造 5 道测试题（含防幻觉陷阱题）做大模型打分，实测均分 3.4/10，定位出幻觉、求导错误与截断等典型问题。</span>
+              <span class="lang-en">Built a 4-role loop (Tutor, JSON Grader via Qwen-Plus API, 3-level Planner, and Simulated Student) to auto-test multi-turn progression; evaluated the local 0.5B model on 5 cases including a hallucination trap (mean 3.4/10) to catalog failure modes.</span>
+            </p>
+            <div class="tag-row">
+              <span class="tag">Qwen-Plus API</span>
+              <span class="tag">Multi-Agent</span>
+              <span class="tag">LLM-as-a-Judge</span>
+              <span class="tag">Bad Case Eval</span>
+            </div>
+            <div class="card-footer">
+              <a class="card-link" href="projects/multi-agent.html">
+                <span class="lang-zh">查看实测日志与评测 →</span>
+                <span class="lang-en">View Logs &amp; Eval →</span>
+              </a>
+              <span class="card-note">Advanced NLP · 2025</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 3: Text-to-SQL -->
+        <article class="project-card">
+          <a class="card-media" href="projects/text2sql.html" aria-label="MySQL and Text-to-SQL Audit">
+            <div class="sql-preview">
+              <div class="sql-preview-bar">
+                <span>q2_text2sql · 4 tables · 7,032 rows</span>
+                <div class="sql-pill-row">
+                  <span class="sql-pill-bad">Silent Bug</span>
+                  <span class="sql-pill-ok">Fixed</span>
+                </div>
+              </div>
+              <div class="sql-box-split">
+                <div class="sql-mini bad">
+                  <div class="sql-mini-label">✕ Runs, Wrong Grain</div>
+                  <pre>SELECT sv.online_security,
+       COUNT(*), AVG(sub.tenure)
+FROM services sv
+JOIN subscriptions sub ...
+GROUP BY sv.online_security;</pre>
+                </div>
+                <div class="sql-mini good">
+                  <div class="sql-mini-label">✓ Verified Business Logic</div>
+                  <pre>SELECT sub.contract,
+       COUNT(*), AVG(sub.tenure)
+FROM subscriptions sub
+JOIN services sv ...
+WHERE sv.online_security='No'
+GROUP BY sub.contract;</pre>
+                </div>
+              </div>
+            </div>
+          </a>
+          <div class="card-body">
+            <div class="card-kicker">
+              <span class="lang-zh">个人项目 · 数据库与 SQL 语义审计</span>
+              <span class="lang-en">Individual Project · SQL &amp; Semantic Audit</span>
+            </div>
+            <h3>
+              <span class="lang-zh">MySQL 建库与 Text-to-SQL 口径错误排查</span>
+              <span class="lang-en">Normalized MySQL &amp; Text-to-SQL Failure Audit</span>
+            </h3>
+            <p>
+              <span class="lang-zh">将 7,032 条电信客户数据规范化拆成 4 张关联表导入本地 MySQL，测试大模型生成 SQL 时梳理出 3 类“语法能跑但业务算错”的典型案例（漏过滤条件、分组粒度错、百分比分母基准错），并逐条核对正确查询结果。</span>
+              <span class="lang-en">Normalized 7,032 customer records into a 4-table MySQL database and audited 3 executable Text-to-SQL semantic failures—missing denominator filters, wrong grouping grain, and mismatched percentage base populations.</span>
+            </p>
+            <div class="tag-row">
+              <span class="tag">MySQL</span>
+              <span class="tag">Text-to-SQL</span>
+              <span class="tag">Schema Design</span>
+              <span class="tag">Eval Cases</span>
+            </div>
+            <div class="card-footer">
+              <a class="card-link" href="projects/text2sql.html">
+                <span class="lang-zh">查看 3 个对比案例 →</span>
+                <span class="lang-en">View 3 SQL Cases →</span>
+              </a>
+              <span class="card-note">STA323 · 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 4: Survival Analysis Blog (Direct link to existing subsite!) -->
+        <article class="project-card">
+          <a class="card-media" href="https://hangnanchen.me/sta323_Q2-4-_practice/blog.html" target="_blank" rel="noopener" aria-label="Survival Analysis Blog">
+            <img src="assets/survival-preview.png" alt="Survival Analysis for Churn and Lifetime Value blog page preview" loading="lazy" />
+          </a>
+          <div class="card-body">
+            <div class="card-kicker">
+              <span class="lang-zh">个人项目 · 在线分析报告</span>
+              <span class="lang-en">Individual Project · Live Analysis Report</span>
+            </div>
+            <h3>
+              <span class="lang-zh">IBM Telco 客户流失生存分析与 CLV 估算</span>
+              <span class="lang-en">Survival Analysis for Churn &amp; Lifetime Value</span>
+            </h3>
+            <p>
+              <span class="lang-zh">用 PySpark 清洗 3,351 条月度合同互联网客户记录，完成 Kaplan-Meier 曲线、Log-rank 检验、CoxPH、AFT 模型比较与 24 个月 CLV/NPV 估算，并整理为可直接访问的静态报告网页发布在子站点上。</span>
+              <span class="lang-en">Built an end-to-end churn survival workflow on 3,351 filtered Telco records (Kaplan-Meier, log-rank test, CoxPH diagnostics, AFT comparison, and 24-month CLV/NPV estimation) and published it as an online report.</span>
+            </p>
+            <div class="tag-row">
+              <span class="tag">PySpark</span>
+              <span class="tag">Survival Analysis</span>
+              <span class="tag">GitHub Pages</span>
+              <span class="tag">Live Subsite</span>
+            </div>
+            <div class="card-footer">
+              <a class="card-link" href="https://hangnanchen.me/sta323_Q2-4-_practice/blog.html" target="_blank" rel="noopener">
+                <span class="lang-zh">打开完整在线报告 ↗</span>
+                <span class="lang-en">Open Live Report ↗</span>
+              </a>
+              <span class="card-note">STA323 · 2026</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Research -->
+    <section class="section" id="research">
+      <div class="section-head">
+        <div>
+          <h2>
+            <span class="lang-zh">本科科研经历</span>
+            <span class="lang-en">Undergraduate Research</span>
+          </h2>
+          <p>
+            <span class="lang-zh">大规模数据清洗、复杂网络构建与统计检验实践。</span>
+            <span class="lang-en">Large-scale data linkage, network analysis, and statistical validation.</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div class="research-top">
+          <h3>
+            <span class="lang-zh">科学学（Science of Science）：引文网络与学者职业轨迹研究</span>
+            <span class="lang-en">Science of Science: Citation Networks &amp; Academic Career Trajectories</span>
+          </h3>
+          <span class="period">2025 – 2026</span>
+        </div>
+        <p style="margin: 6px 0 14px;">
+          <span class="lang-zh">
+            融合 Wikipedia / Wikidata 概念数据与 OpenAlex 文献数据，清洗关联 247 万条作者-论文记录，构建 71,480 节点、189,547 条边的双层引文网络；对 4,369 名匹配学者执行 10,000 次作者内置换检验，观察到 56.8% 样本的奠基性论文出现在职业生涯前五分位（描述性关联，Monte Carlo p ≈ 0.0001）。
+          </span>
+          <span class="lang-en">
+            Linked Wikipedia/Wikidata concepts with OpenAlex records across 2.47M author-paper entries to build a 71,480-node, 189,547-edge two-layer citation network. Conducted 10,000 within-author permutation tests across 4,369 matched scholars (56.8% in the first career quintile, Monte Carlo p ≈ 0.0001).
+          </span>
+        </p>
+        <div class="tag-row" style="margin-bottom: 0;">
+          <span class="tag">OpenAlex</span>
+          <span class="tag">Wikipedia / Wikidata</span>
+          <span class="tag">NetworkX</span>
+          <span class="tag">Gephi</span>
+          <span class="tag">Python</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills & Workflow -->
+    <section class="section" id="skills">
+      <div class="section-head">
+        <div>
+          <h2>
+            <span class="lang-zh">常用工具与工作方式</span>
+            <span class="lang-en">Skills &amp; How I Work</span>
+          </h2>
+        </div>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card">
+          <h3>
+            <span class="lang-zh">开发与数据基础</span>
+            <span class="lang-en">Engineering &amp; Data</span>
+          </h3>
+          <p>
+            <span class="lang-zh">主力使用 Python 与 SQL（MySQL / SQLite），熟悉 pandas、PySpark、Git / GitHub 和 Jupyter Notebook，能独立完成数据清洗、建表查询与分析脚本编写。</span>
+            <span class="lang-en">Python and SQL (MySQL / SQLite) as primary tools, along with pandas, PySpark, Git/GitHub, and Jupyter Notebook for data preparation, querying, and analysis scripts.</span>
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <h3>
+            <span class="lang-zh">AI 应用与评测实践</span>
+            <span class="lang-en">AI Prototypes &amp; Eval</span>
+          </h3>
+          <p>
+            <span class="lang-zh">使用过 Qwen / DashScope 大模型 API，搭过 Gradio 本地分析工作台和多角色交互脚本；重视通过具体测试用例、对照输出与失败案例定位问题。</span>
+            <span class="lang-en">Hands-on with Qwen/DashScope APIs, Gradio demos, and multi-role scripts; focused on grounding claims with test cases, cross-checks, and concrete failure analysis.</span>
+          </p>
+        </div>
+
+        <div class="skill-card">
+          <h3>
+            <span class="lang-zh">AI 辅助开发习惯</span>
+            <span class="lang-en">AI-Assisted Development</span>
+          </h3>
+          <p>
+            <span class="lang-zh">习惯结合 Codex 等 Coding Agent 快速拆解需求、搭建可运行原型并排查本地环境报错，再通过人工核对业务口径和多接口交叉验证确保结果可靠。</span>
+            <span class="lang-en">Regularly use coding agents such as Codex to prototype faster and debug environment issues, while verifying business logic and numbers through cross-API checks and manual inspection.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        <strong style="color: var(--ink);">陈杭楠 · Hangnan Chen</strong>
+        <span> · </span>
+        <span class="lang-zh">南方科技大学 · 深圳</span>
+        <span class="lang-en">SUSTech · Shenzhen, China</span>
+      </div>
+      <div class="footer-links">
+        <a href="#about"><span class="lang-zh">回到顶部 ↑</span><span class="lang-en">Back to Top ↑</span></a>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const btn = document.getElementById("langToggle");
+      const saved = localStorage.getItem("hc_lang");
+      if (saved === "en" || saved === "zh") {
+        root.setAttribute("data-lang", saved);
+      }
+      function syncLabel() {
+        const isZh = root.getAttribute("data-lang") !== "en";
+        btn.textContent = isZh ? "English" : "中文";
+      }
+      syncLabel();
+      btn.addEventListener("click", function () {
+        const next = root.getAttribute("data-lang") === "en" ? "zh" : "en";
+        root.setAttribute("data-lang", next);
+        localStorage.setItem("hc_lang", next);
+        syncLabel();
+      });
+
+      const copyBtn = document.getElementById("copyEmailBtn");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          const email = "2515537303@qq.com";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(email).catch(function () {});
+          } else {
+            const ta = document.createElement("textarea");
+            ta.value = email;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (e) {}
+            document.body.removeChild(ta);
+          }
+          const isEn = root.getAttribute("data-lang") === "en";
+          copyBtn.classList.add("copied");
+          copyBtn.innerHTML = isEn ? "Copied ✓" : "已复制 ✓";
+          setTimeout(function () {
+            copyBtn.classList.remove("copied");
+            copyBtn.innerHTML = '<span class="lang-zh">复制</span><span class="lang-en">Copy</span>';
+          }, 1800);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
